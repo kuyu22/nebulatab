@@ -1,0 +1,11 @@
+{
+  "manifest_version": 3,
+  "name": "NebulaTab 星页",
+  "version": "0.1.0",
+  "description": "带交互星空、本地动态壁纸、AI 助手与可编辑快捷方式的新标签页。",
+  "chrome_url_overrides": { "newtab": "index.html" },
+  "optional_host_permissions": ["https://*/*", "http://localhost/*", "http://127.0.0.1/*"],
+  "content_security_policy": {
+    "extension_pages": "script-src 'self'; object-src 'none'; base-uri 'none'"
+  }
+}

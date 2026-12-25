@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="color-scheme" content="dark">
+  <meta name="referrer" content="no-referrer">
+  <title>星页 · 新标签页</title>
+  <link rel="icon" href="assets/mark.svg">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="icons.js"></script>
+  <script defer src="model.js"></script>
+  <script defer src="widgets.js"></script>
+  <script defer src="wall.js"></script>
+  <script defer src="ai.js"></script>
+  <script defer src="main.js"></script>
+</head>
+<body>
+  <div id="stage">
+    <div id="picture" aria-hidden="true"></div>
+    <div id="shade"></div>
+    <canvas id="particles" aria-hidden="true"></canvas>
+    <main id="board"></main>
+    <div id="guideX" hidden></div><div id="guideY" hidden></div>
+  </div>
+
+  <button id="custom" class="glass" title="自定义主页 (E)" aria-label="自定义主页"></button>
+  <div id="editor" hidden>
+    <header>
+      <div class="brand"><img src="assets/mark.svg" alt="">NebulaTab</div>
+      <div class="tools">
+        <button id="undo" class="square" title="撤销 (Ctrl+Z)" aria-label="撤销"></button>
+        <button id="redo" class="square" title="重做 (Ctrl+Shift+Z)" aria-label="重做"></button>
+        <em></em>
+        <button id="cancel" title="放弃布局修改">取消</button>
+        <button id="done" class="primary">完成</button>
+      </div>
+    </header>
+    <aside>
+      <nav id="tabs" aria-label="编辑面板"></nav>
+      <div id="panel"></div>
+    </aside>
+    <div id="hint">拖动模块移动位置，拉动右下角调整大小</div>
+  </div>
+
+  <dialog id="linkDialog">
+    <form id="linkForm">
+      <div class="dialogHead"><h2>添加快捷方式</h2><button type="button" class="close square" aria-label="关闭"></button></div>
+      <label>名称<input id="linkName" required maxlength="20" placeholder="网站名称"></label>
+      <label>网址<input id="linkUrl" required maxlength="1024" placeholder="https://example.com" spellcheck="false"></label>
+      <label>图标<select id="linkIcon"></select></label>
+      <p class="error" role="alert"></p>
+      <div class="actions"><button type="button" class="danger" id="deleteLink">删除</button><button class="primary">保存</button></div>
+    </form>
+  </dialog>
+
+  <dialog id="aiPanel">
+    <div class="dialogHead"><span class="starIcon"></span><h2>AI 助手</h2>
+      <button id="wide" class="square" aria-label="切换宽屏" title="切换宽屏"></button>
+      <button class="close square" aria-label="关闭"></button>
+    </div>
+    <div id="aiBody"></div>
+  </dialog>
+  <div id="toast" role="status" hidden></div>
+  <input type="file" id="mediaFile" accept="image/jpeg,image/png,image/webp,image/gif,image/avif,video/mp4,video/webm" hidden>
+  <input type="file" id="folder" webkitdirectory multiple hidden>
+  <input type="file" id="configFile" accept=".json" hidden>
+  <input type="file" id="logoFile" accept="image/png,image/jpeg,image/webp" hidden>
+  <noscript>请开启 JavaScript 使用星页。</noscript>
+</body>
+</html>

@@ -1,0 +1,12 @@
+{
+  "name": "nebulatab",
+  "version": "0.1.0",
+  "private": true,
+  "license": "MIT",
+  "description": "A modular, local-first new tab page for Chromium browsers",
+  "scripts": {
+    "test": "node --test tests/model.test.js",
+    "test:browser": "node tests/browser.cjs",
+    "start": "python3 -m http.server 3000 --bind 127.0.0.1 --directory app"
+  }
+}
