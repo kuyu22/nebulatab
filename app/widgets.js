@@ -33,7 +33,7 @@ function dateText(m) {
       if(day) parts.push('农历'+lunar.find(p=>p.type==='month').value+name);
     }catch{}
   }
-  return parts.join('　');
+  return parts;
 }
 function engineMark(key) {
   return brand(key)||`<strong class="engineInitial">${({bing:'b',baidu:'百',duck:'D',custom:'S'})[key]||'G'}</strong>`;
@@ -70,17 +70,59 @@ function searchWidget(m,el) {
     else toast('请在模块设置中填写有效的自定义搜索网址');
   };
 }
+function shortcutMark(name,key){
+  if(Model.uploadedIcon(key))return '<img alt="" src="'+key+'">';
+  return brand(key)||esc(Array.from(name)[0]||'?');
+}
+function shortcutClass(key){
+  return 'tile '+(Model.uploadedIcon(key)?'customMark':key||'initial');
+}
+async function readIcon(file){
+  if(!file||file.size>2_000_000||!/^image\/(png|webp|jpeg)$/.test(file.type))throw Error();
+  const bitmap=await createImageBitmap(file);
+  try{
+    const canvas=document.createElement('canvas');
+    canvas.width=canvas.height=96;
+    const scale=96/Math.max(bitmap.width,bitmap.height);
+    const w=bitmap.width*scale,h=bitmap.height*scale;
+    canvas.getContext('2d').drawImage(bitmap,(96-w)/2,(96-h)/2,w,h);
+    return canvas.toDataURL('image/png');
+  }finally{bitmap.close();}
+}
 function linkEditor(m,index) {
   const row=m.links[index];
   const dialog=$('linkDialog');
   dialog.querySelector('h2').textContent=row?'编辑快捷方式':'添加快捷方式';
   $('linkName').value=row?.[0]||'';
   $('linkUrl').value=row?.[1]||'';
-  $('linkIcon').innerHTML=[['','首字母'],...Model.moduleOf('links').links.map(([name,,key])=>[key,name]),['google','Google']].map(([key,name])=>`<option value="${key}">${name}</option>`).join('');
-  $('linkIcon').value=row?.[2]||'';
+  $('linkIcon').replaceChildren(...Array.from(Model.linkIcons,([key,name])=>new Option(name,key)));
+  let custom=Model.uploadedIcon(row?.[2])?row[2]:'';
+  const select=$('linkIcon'),filePicker=$('linkImage'),sample=$('linkSample');
+  const value=()=>select.value==='upload'?custom:select.value;
+  function redraw(){
+    sample.className=shortcutClass(value());
+    sample.innerHTML=shortcutMark($('linkName').value,value());
+  }
+  function useCustom(){
+    if(!select.querySelector('[value=upload]'))select.add(new Option('本地图标','upload'));
+    select.value='upload';redraw();
+  }
+  if(custom)useCustom();else{select.value=row?.[2]||'';redraw();}
+  select.onchange=redraw;
+  $('linkName').oninput=redraw;
+  $('pickLinkIcon').onclick=()=>{filePicker.value='';filePicker.click();};
   $('deleteLink').hidden=!row;
   const error=dialog.querySelector('.error');
   error.textContent='';
+  filePicker.onchange=async function change(){
+    const file=filePicker.files[0];
+    if(!file)return;
+    try{
+      const result=await readIcon(file);
+      if(filePicker.onchange!==change||filePicker.files[0]!==file||!dialog.open)return;
+      custom=result;useCustom();error.textContent='';
+    }catch{error.textContent='请上传 2 MB 以内的 PNG、JPEG 或 WebP 图片。';}
+  };
   function commit(){
     dialog.close();
     if(editing) remember();else save();
@@ -93,13 +135,19 @@ function linkEditor(m,index) {
     const url=Model.address($('linkUrl').value);
     const name=$('linkName').value.trim();
     if(!url||!name||url.length>1024){error.textContent='请填写名称和有效的 HTTP 或 HTTPS 网址';return;}
-    m.links[index]=[name,url,$('linkIcon').value];
+    m.links[index]=[name,url,value()];
     commit();
   };
   dialog.showModal();
 }
-function linkWidget(m,el) {
+function styleLinks(m,el){
   el.style.setProperty('--tile',m.iconSize+'px');
+  el.style.setProperty('--round',m.roundness+'%');
+  el.style.setProperty('--gap',m.gap+'px');
+  el.dataset.pack=m.pack;
+}
+function linkWidget(m,el) {
+  styleLinks(m,el);
   el.innerHTML='<div class="sites"></div>';
   const list=el.firstChild;
   let drag;
@@ -107,7 +155,7 @@ function linkWidget(m,el) {
     const tile=document.createElement('div');
     tile.className='site';
     tile.innerHTML=`<a href="${esc(Model.address(url))}" title="${esc(name)}" rel="noreferrer">
-      <b class="tile ${esc(key||'initial')}">${brand(key)||esc(Array.from(name)[0])}</b>
+      <b class="${esc(shortcutClass(key))}">${shortcutMark(name,key)}</b>
       ${m.labels?'<span>'+esc(name)+'</span>':''}</a>${svgBtn('dots','编辑 '+name)}`;
     tile.querySelector('button').onclick=()=>linkEditor(m,index);
     tile.oncontextmenu=e=>{if(!editing){e.preventDefault();linkEditor(m,index);}};
@@ -157,63 +205,107 @@ function tasksWidget(m,el){
   };
   paint();
 }
+function chooseDuration(minutes,inProgress,apply){
+  const dialog=$('durationDialog'),input=$('durationMinutes'),presets=$('durationPresets');
+  const [min,max]=Model.focusRange;
+  input.min=min;input.max=max;input.value=minutes;
+  $('durationHint').textContent='可输入 '+min+'–'+max+' 的整数。'+
+    (inProgress?'已用时间会保留，若已达到新时长，本轮将结束。':'重置时会恢复到所选时长。');
+  const highlight=()=>{
+    for(const b of presets.children)b.setAttribute('aria-pressed',Number(b.value)===input.valueAsNumber);
+  };
+  presets.replaceChildren(...[5,10,15,25,30,45,60,90].map(value=>{
+    const b=document.createElement('button');
+    b.type='button';b.value=value;b.textContent=value+' 分钟';
+    b.onclick=()=>{input.value=value;highlight();};
+    return b;
+  }));
+  input.oninput=highlight;highlight();
+  $('durationCancel').onclick=()=>dialog.close();
+  $('durationForm').onsubmit=e=>{
+    e.preventDefault();
+    if(input.valueAsNumber===minutes||apply(input.valueAsNumber))dialog.close();
+  };
+  dialog.showModal();
+  input.focus();input.select();
+}
 function focusWidget(m,el){
-  let timer=read(m.id,{});
-  if(timer.minutes!==m.minutes) timer={minutes:m.minutes};
-  el.innerHTML=title(m,'专注计时','timer')+'<div class="countdown"></div><div class="timerActions"><button></button><button>重置</button></div>';
-  const [play,reset]=el.querySelectorAll('button');
+  let timer=Model.retimeFocus(read(m.id,{}),m.minutes);
+  el.innerHTML='<div class="row timerHead">'+title(m,'专注计时','timer')+
+    '<button class="duration" type="button" aria-haspopup="dialog" title="调整专注时长"><span></span>'+icon('down')+'</button></div>'+
+    '<div class="countdown" role="timer"></div><div class="timerActions"><button></button><button>重置</button></div>';
+  const [play,reset]=el.querySelectorAll('.timerActions button');
+  const duration=el.querySelector('.duration');
+  function showDuration(){
+    duration.querySelector('span').textContent=m.minutes+' 分钟';
+    duration.setAttribute('aria-label','调整专注时长，当前 '+m.minutes+' 分钟');
+  }
+  showDuration();
   const left=()=>timer.end?Math.max(0,Math.ceil((timer.end-Date.now())/1000)):timer.left??m.minutes*60;
   el.tick=()=>{
     const n=left();
     el.querySelector('.countdown').textContent=n?Math.floor(n/60)+':'+String(n%60).padStart(2,'0'):'专注完成';
-    play.textContent=timer.end&&n?'暂停':'开始';
+    play.textContent=timer.end&&n?'暂停':timer.left?'继续':'开始';
+    el.running=Boolean(timer.end&&n);
   };
+  function commit(next){
+    timer=next;write(m.id,timer);el.tick();scheduleTicks();
+  }
+  duration.onclick=()=>chooseDuration(m.minutes,Boolean((timer.end||timer.left)&&left()),minutes=>{
+    const previous=m.minutes;
+    m.minutes=minutes;
+    if(!save()){m.minutes=previous;return false;}
+    showDuration();
+    commit(Model.retimeFocus(timer,minutes));
+    return true;
+  });
   play.onclick=()=>{
-    const n=left()||m.minutes*60;
-    timer=timer.end&&left()?{minutes:m.minutes,left:n}:{minutes:m.minutes,end:Date.now()+n*1000};
-    write(m.id,timer);el.tick();
+    const n=left();
+    commit(timer.end&&n?{minutes:m.minutes,left:n}:{minutes:m.minutes,end:Date.now()+(n||m.minutes*60)*1000});
   };
-  reset.onclick=()=>{timer={minutes:m.minutes};write(m.id,timer);el.tick();};
+  reset.onclick=()=>commit({minutes:m.minutes});
   el.tick();
 }
-async function allowOrigin(url) {
-  if (!globalThis.chrome?.permissions?.request) return true;
-  const target=new URL(url);
-  return chrome.permissions.request({origins:[target.protocol+'//'+target.hostname+'/*']});
+function clockWidget(m,el){
+  let last='';
+  el.dataset.face=m.face;
+  el.tick=()=>{
+    const time=textTime(m,new Date());
+    if(last===time)return;
+    const parts=time.split(':');
+    if(!last){
+      for(const part of parts)el.append(document.createElement('span'));
+    }
+    parts.forEach((part,i)=>{
+      const digit=el.children[i];
+      if(digit.textContent===part)return;
+      digit.textContent=part;
+      if(last&&m.face==='flip'&&document.documentElement.dataset.motion==='on'&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
+        digit.animate([{transform:'perspective(400px) rotateX(-40deg)'},{transform:'none'}],{duration:220,easing:'ease-out'});
+      }
+    });
+    el.setAttribute('aria-label',time);last=time;
+  };
+  el.tick();
 }
-async function weatherWidget(m,el){
-  el.innerHTML=title(m,m.city||'天气','cloud')+'<button class="weatherData"></button>';
-  const btn=el.querySelector('button');
-  const cache=read('weather.'+m.city);
-  const display=data=>{btn.textContent=data.temp+'°C  ·  '+data.label;btn.title='上次更新 '+new Date(data.time).toLocaleTimeString()+'，点击刷新';};
-  if(cache) display(cache);
-  else btn.textContent=m.city?'点击获取天气':'设置城市';
-  async function refresh(){
-    if(!m.city){openEditor(m.id);return;}
-    btn.textContent='正在更新…';
-    try{
-      const query='https://geocoding-api.open-meteo.com/v1/search?language=zh&count=1&name='+encodeURIComponent(m.city);
-      const r=await fetch(query,{signal:AbortSignal.timeout(9000)}).then(x=>x.json());
-      const city=r.results?.[0];
-      if(!city)throw Error('未找到该城市');
-      const url='https://api.open-meteo.com/v1/forecast?current=temperature_2m,weather_code&latitude='+city.latitude+'&longitude='+city.longitude;
-      const {current}=await fetch(url,{signal:AbortSignal.timeout(9000)}).then(x=>x.json());
-      const code=current.weather_code;
-      const label=code===0?'晴':code<=3?'多云':code<50?'雾':code<70?'雨':code<80?'雪':code<=82?'阵雨':code<=86?'阵雪':'雷雨';
-      const value={time:Date.now(),temp:Math.round(current.temperature_2m),label};
-      write('weather.'+m.city,value);display(value);
-    }catch{btn.textContent='暂时无法获取，点击重试';}
-  }
-  btn.onclick=refresh;
-  if(!editing&&m.city&&(!cache||Date.now()-cache.time>1800000)) refresh();
+function dateWidget(m,el){
+  let day='';
+  el.tick=()=>{
+    const today=new Date().toDateString();
+    if(day===today)return;
+    day=today;
+    el.replaceChildren(...dateText(m).map(text=>{
+      const part=document.createElement('span');part.textContent=text;return part;
+    }));
+  };
+  el.tick();
 }
 const widgets={
-  clock(m,el){el.tick=()=>{el.textContent=textTime(m,new Date());};el.tick();},
-  date(m,el){el.textContent=dateText(m);let day=new Date().getDate();el.tick=()=>{if(day!==new Date().getDate()){day=new Date().getDate();el.textContent=dateText(m);}};},
+  clock:clockWidget,date:dateWidget,
   search:searchWidget, links:linkWidget,
   text(m,el){el.textContent=m.text;},
   logo(m,el){const img=new Image();img.src=m.src||'assets/mark.svg';img.alt='Logo';el.append(img);},
-  tasks:tasksWidget,focus:focusWidget,weather:weatherWidget,
+  tasks:tasksWidget,focus:focusWidget,weather:(m,el)=>Services.weatherWidget(m,el),
   memo(m,el){
     el.innerHTML=title(m,m.title,'note')+'<textarea placeholder="把想法写在这里…" aria-label="便笺内容" maxlength="30000"></textarea>';
     const box=el.querySelector('textarea');box.value=read(m.id,'');box.oninput=()=>write(m.id,box.value);
@@ -229,4 +321,21 @@ const widgets={
   },
   ai(m,el){el.innerHTML='<button>'+icon('spark')+esc(m.text)+'</button>';el.firstChild.onclick=()=>openAI('');}
 };
-setInterval(()=>{if(!document.hidden) document.querySelectorAll('.content').forEach(el=>el.tick?.());},1000);
+// Only wake at the precision the visible modules need. A hidden tab catches up on return.
+let tickTimer;
+function scheduleTicks(){
+  clearTimeout(tickTimer);tickTimer=null;
+  if(document.hidden)return;
+  let interval=Infinity;
+  for(const m of state.items){
+    if(m.type==='clock')interval=Math.min(interval,m.seconds?1000:60000);
+    if(m.type==='date')interval=Math.min(interval,60000);
+    if(m.type==='focus'&&$(m.id)?.firstElementChild.running)interval=1000;
+  }
+  if(Number.isFinite(interval))tickTimer=setTimeout(updateTime,interval-Date.now()%interval+4);
+}
+function updateTime(){
+  if(!document.hidden)document.querySelectorAll('.content').forEach(el=>el.tick?.());
+  scheduleTicks();
+}
+document.addEventListener('visibilitychange',updateTime);

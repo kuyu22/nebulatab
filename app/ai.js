@@ -90,6 +90,7 @@ function showAI(tab){
     view.className='chat';
     view.innerHTML=`<div class="row">${providerChoices()}<button id="clear">新对话</button></div>
       <p id="destination"></p><div id="messages"></div>
+      <p class="transferNote">点击发送会将问题、最近最多 20 条消息和已填密钥发给上方接口。可在「布局」撤销授权。<a href="privacy.html" target="_blank" rel="noreferrer">隐私政策</a></p>
       <form id="send"><textarea maxlength="16000" rows="3" id="prompt" placeholder="输入问题，Shift + Enter 换行"></textarea>
       <div class="row"><button type="button" id="useConfig">${icon('tune')}配置模型</button><button class="primary" id="sendBtn">发送 ${icon('up')}</button></div></form>`;
     $('destination').textContent=cfg.model+' · '+cfg.base;
@@ -118,7 +119,7 @@ function showAI(tab){
       let reply;
       try{
         const url=endpoint(cfg.base);
-        if(!await allowOrigin(url))throw Error('尚未授权接口访问。');
+        if(!await Services.allowOrigin(url))throw Error('尚未授权接口访问。');
         controller.signal.throwIfAborted();
         body.querySelector('.intro')?.remove();message('user',question);
         input.value=promptDraft='';
@@ -151,6 +152,7 @@ function showAI(tab){
         if(!answer)throw Error('服务商没有返回文本，请检查模型兼容性。');
         reply.textContent=answer;history.push(user,{role:'assistant',content:answer});
       }catch(err){
+        if(request!==controller)return;
         const text=controller.signal.aborted?'已停止或超时':err instanceof TypeError?'请求失败，请检查网络和接口跨域设置。':err.message;
         if(reply){reply.textContent=text;reply.className='error';}else message('error',text);
         if(!input.value)input.value=promptDraft=question;

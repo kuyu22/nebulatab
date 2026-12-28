@@ -20,10 +20,18 @@ function mediaDB(mode,key,value){
 function motionFPS(){
   const w=state.wall;
   if(document.hidden||!w.fps)return 0;
-  if(w.idle&&Date.now()-lastActivity>60000)return 0;
+  if(w.idle&&Date.now()-lastActivity>=60000)return 0;
   return w.battery&&onBattery?Math.min(w.fps,15):w.fps;
 }
+let idleTimer;
+function checkVideoIdle(){
+  const remaining=60000-(Date.now()-lastActivity);
+  if(remaining>0)idleTimer=setTimeout(checkVideoIdle,remaining);
+  else tune();
+}
 function tune(){
+  clearTimeout(idleTimer);
+  Appearance.paint();
   const media=$('picture').firstElementChild,w=state.wall;
   $('picture').style.filter='blur('+w.blur+'px)';
   $('picture').style.inset=(-w.blur*2)+'px';
@@ -31,7 +39,10 @@ function tune(){
   if(media)media.style.objectFit=w.fit;
   if(media?.tagName==='VIDEO'){
     media.playbackRate=w.rate;media.volume=w.volume/100;media.muted=!w.volume;
-    if(motionFPS()) media.play().catch(()=>{media.muted=true;media.play().catch(()=>{});});
+    if(motionFPS()){
+      if(w.idle)checkVideoIdle();
+      media.play().catch(()=>{if(!media.isConnected||!motionFPS())return;media.muted=true;media.play().catch(()=>{});});
+    }
     else media.pause();
   }
   startFX();
@@ -46,7 +57,7 @@ function showPicture(url,video=false){
     const media=document.createElement(video?'video':'img');
     if(video){media.loop=true;media.muted=true;media.playsInline=true;media.preload='auto';}
     media.onerror=()=>{if(media.isConnected)toast('该媒体不能播放，请选择浏览器支持的格式');};
-    media.src=url;box.append(media);
+    Appearance.sample(media);media.src=url;box.append(media);
   }
   tune();
 }
@@ -156,110 +167,19 @@ function wallPanel(){
   };
   connect(w,applyWall);
 }
-function effectPanel(){
-  const w=state.wall;
-  const f=(...args)=>control(w,...args);
-  $('panel').innerHTML=`<h2>交互动效</h2><div class="group">
-    ${f('particles','环境特效','select',{stars:'星光与流星',snow:'飘雪',rain:'细雨',petal:'落樱',none:'关闭'})+
-    f('amount','粒子数量','range',[0,100])+f('parallax','粒子视差','switch')+f('trail','光点跟随','switch')+f('ripple','点击涟漪','switch')}</div>
-    <h4>性能与功耗</h4><div class="group">
-    ${f('fps','目标帧率','select',{0:'静态 · 暂停',15:'节能 · 15 FPS',30:'均衡 · 30 FPS',60:'流畅 · 60 FPS',120:'高刷 · 120 FPS'})+
-    f('idle','闲置一分钟后暂停','switch')+f('battery','用电池时限制为 15 FPS','switch')}</div>
-    <p>页面隐藏时自动暂停粒子和视频。帧率设置作用于交互动效，视频按自身帧率播放。电池策略依赖浏览器支持。</p>`;
-  connect(w,tune);
-}
-let lastActivity=Date.now(),onBattery=false,raf=0,frameTime=0,elapsed=0,px=0,py=0,stars=[],ripples=[],trail=[];
-const canvas=$('particles'),ctx=canvas.getContext('2d');
-function initCanvas(){
-  const ratio=Math.min(devicePixelRatio,1.5);
-  canvas.width=innerWidth*ratio;canvas.height=innerHeight*ratio;
-  ctx.setTransform(ratio,0,0,ratio,0,0);
-  stars=Array.from({length:300},()=>[Math.random(),Math.random(),Math.random(),Math.random()*6.28]);
-}
-function startFX(){
-  cancelAnimationFrame(raf);
-  if(!motionFPS()){ctx.clearRect(0,0,innerWidth,innerHeight);return;}
-  if(state.wall.particles!=='none'||trail.length||ripples.length)raf=requestAnimationFrame(paintFX);
-  else ctx.clearRect(0,0,innerWidth,innerHeight);
-}
-function paintFX(now){
-  const w=state.wall;
-  const fps=motionFPS();
-  if(!fps){tune();return;}
-  if(now-frameTime<1000/fps-1){raf=requestAnimationFrame(paintFX);return;}
-  elapsed+=Math.min(.12,(now-frameTime)/1000);frameTime=now;
-  const t=elapsed,a=innerWidth,b=innerHeight;
-  ctx.clearRect(0,0,a,b);
-  const starsMode=w.particles==='stars';
-  if(w.particles!=='none')for(let i=0;i<Math.min(300,w.amount*2.6);i++){
-    const [u,v,z,phase]=stars[i],speed=.42+z;
-    let x=u*a,y=v*b;
-    if(w.parallax){x+=px*z*19;y+=py*z*14;}
-    ctx.fillStyle='white';ctx.strokeStyle='#b6ccff';ctx.globalAlpha=.22+.6*z;
-    if(starsMode){
-      y=y*.78+Math.sin(t*.6+phase)*5;
-      ctx.globalAlpha=(.5+.47*Math.sin(phase+t*speed*2))*.88;
-      ctx.beginPath();ctx.arc(x,y,.35+z*1.04,0,7);ctx.fill();
-      if(z>.94){ctx.fillRect(x-3,y-.35,6,.7);ctx.fillRect(x-.35,y-3,.7,6);}
-    }else if(w.particles==='rain'){
-      y=(y+t*470*speed)%(b+20);x=(x+a-y*.17)%a;ctx.globalAlpha=.36*z;
-      ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(x-3,y+18);ctx.stroke();
-    }else{
-      y=(y+t*41*speed)%(b+18)-9;x+=Math.sin(phase+t*speed)*28;
-      const petal=w.particles==='petal';
-      if(petal)ctx.fillStyle='#ffb7db';
-      ctx.beginPath();ctx.ellipse(x,y,(petal?6:2.3)*speed,2*speed,phase+t,0,7);ctx.fill();
-    }
-  }
-  if(starsMode&&w.amount>0){
-    const p=t%8;
-    if(p<1.6){
-      const x=a*(.88-p*.22),y=b*(.04+p*.19);
-      const g=ctx.createLinearGradient(x,y,x+112,y-64);
-      g.addColorStop(0,'#ffffff');g.addColorStop(1,'#bccfff00');
-      ctx.globalAlpha=.75*Math.sin(p/1.6*Math.PI);ctx.strokeStyle=g;ctx.lineWidth=1.5;
-      ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(x+112,y-64);ctx.stroke();
-    }
-  }
-  ripples=ripples.filter(([x,y,time])=>{
-    const p=(now-time)/900;if(p>1||!w.ripple)return false;
-    ctx.globalAlpha=.68*(1-p);ctx.strokeStyle='white';ctx.lineWidth=1.4;
-    ctx.beginPath();ctx.arc(x,y,6+92*Math.sqrt(Math.max(0,p)),0,7);ctx.stroke();return true;
-  });
-  trail=trail.filter(([x,y,time])=>{
-    const p=(now-time)/600;if(p>1||!w.trail)return false;
-    ctx.globalAlpha=.7*(1-p);ctx.fillStyle='#efe1ff';ctx.beginPath();ctx.arc(x,y+18*p,1.7*(1-p),0,7);ctx.fill();return true;
-  });
-  ctx.globalAlpha=1;
-  if(w.particles!=='none'||trail.length||ripples.length)raf=requestAnimationFrame(paintFX);
-}
+let lastActivity=Date.now(),onBattery=false;
 function wake(){
-  const slept=Date.now()-lastActivity>60000;
+  const slept=Date.now()-lastActivity>=60000;
   lastActivity=Date.now();if(slept)tune();
 }
-function coords(e){
-  const r=$('stage').getBoundingClientRect();
-  return [(e.clientX-r.left)/zoom,(e.clientY-r.top)/zoom,performance.now()];
-}
-addEventListener('pointermove',e=>{
-  wake();if(!motionFPS())return;
-  px=e.clientX/innerWidth-.5;py=e.clientY/innerHeight-.5;
-  if(state.wall.trail&&e.target.closest('#stage')&&!e.target.closest('.slot')){
-    trail.push(coords(e));if(trail.length>36)trail.shift();if(trail.length===1)startFX();
-  }
-});
-$('stage').addEventListener('pointerdown',e=>{
-  wake();if(state.wall.ripple&&motionFPS()&&!e.target.closest('.slot')){ripples.push(coords(e));startFX();}
-});
 addEventListener('keydown',wake);
+addEventListener('pointerdown',wake);
+addEventListener('pointermove',wake);
 document.addEventListener('visibilitychange',()=>{
-  if(!document.hidden){wake();if(state.wall.kind==='sync')pollSync(wallVersion);}
+  if(!document.hidden){lastActivity=Date.now();if(state.wall.kind==='sync')pollSync(wallVersion);}
   else clearTimeout(syncTimer);
   tune();
 });
-setInterval(()=>{if(!motionFPS()&&!$('picture').querySelector('video')?.paused)$('picture').querySelector('video')?.pause();},5000);
-addEventListener('resize',()=>{initCanvas();startFX();});
-initCanvas();
 navigator.getBattery?.().then(battery=>{
   const update=()=>{onBattery=!battery.charging;};
   update();battery.addEventListener('chargingchange',update);

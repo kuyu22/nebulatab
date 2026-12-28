@@ -1,6 +1,6 @@
 # 星页 NebulaTab 隐私政策
 
-适用于 Microsoft Edge 扩展 0.3.0，更新于 2026 年 12 月 27 日。下方附英文版本。
+适用于 Microsoft Edge 扩展 0.3.0 和 0.3.1，更新于 2026 年 12 月 28 日。下方附英文版本。
 
 星页替换新标签页。默认主页可离线使用，无需注册星页账号。扩展没有广告、分析脚本、遥测或开发者运营的数据中转服务器。开发者不接收或出售你的主页内容。星页不读取浏览历史、其他标签页内容或浏览器账户，也不更改地址栏搜索引擎。
 
@@ -27,7 +27,7 @@
 
 # NebulaTab Privacy Policy
 
-For Microsoft Edge extension 0.3.0, updated December 27, 2026.
+For Microsoft Edge extension versions 0.3.0 and 0.3.1, updated December 28, 2026.
 
 NebulaTab replaces the new tab page. The default page works offline without a NebulaTab account. The extension has no ads, analytics, telemetry or developer-operated relay. The developer does not receive or sell your page content. NebulaTab does not read your browsing history, other tabs or browser account, or change the address bar search engine.
 

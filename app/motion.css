@@ -1,0 +1,45 @@
+/* Static thumbnails use the same canvas renderer as the full-size scene. */
+.fxCards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin:14px 0}
+.fxCards button{
+  position:relative;display:grid;grid-template-rows:52px auto;grid-template-columns:100%;
+  align-items:center;justify-items:center;gap:6px;border:1px solid var(--line);
+  color:var(--dim);background:var(--block);border-radius:13px;padding:4px 4px 7px;font-size:12px
+}
+.fxCards button:hover{border-color:var(--accent)}
+.fxCards canvas,.fxCards svg:first-child{width:100%;height:52px;border-radius:9px}
+.fxCards svg:first-child{padding:14px;background:var(--field);stroke-width:1.3}
+.fxCards button[aria-pressed=true]{background:var(--active);border-color:var(--strong);color:var(--accent)}
+.fxCards svg:last-child{
+  position:absolute;top:8px;right:8px;width:16px;height:16px;padding:2px;border-radius:50%;
+  color:var(--action);background:var(--strong);stroke-width:3;visibility:hidden
+}
+.fxCards [aria-pressed=true] svg:last-child{visibility:visible}
+#tryFX,#resumeFX{background:var(--active);color:var(--accent);gap:5px;font-size:12px;padding:7px 11px}
+#tryFX svg,#resumeFX svg{width:15px;height:15px}
+#tryFX:not(:disabled):hover,#resumeFX:hover{box-shadow:inset 0 0 0 1px var(--accent)}
+#resumeFX{justify-content:center;min-height:36px}
+#fxStyle .field[hidden]+.field{border-top:none}
+@keyframes panelIn{from{opacity:0;translate:14px 0}to{opacity:1;translate:0 0}}
+@keyframes surfaceIn{from{opacity:0;translate:0 6px;scale:.99}to{opacity:1;translate:0 0;scale:1}}
+@keyframes shimmer{from{translate:-150% 0}to{translate:170% 0}}
+@media(prefers-reduced-motion:no-preference){
+  [data-motion=on] :is(aside,#aiPanel[open]){animation:panelIn .28s cubic-bezier(.2,.75,.2,1)}
+  [data-motion=on] :is(#pop,#linkDialog[open],#toast:not([hidden]),#aiView){animation:surfaceIn .21s ease-out}
+  [data-motion=on] .content.search{transition:box-shadow .26s ease,translate .32s cubic-bezier(.25,.8,.25,1)}
+  [data-motion=on] .content.search:focus-within{translate:0 -2px}
+  [data-motion=on] .sites .tile{
+    position:relative;isolation:isolate;overflow:hidden;
+    transition:transform .38s cubic-bezier(.22,1.65,.44,1),box-shadow .25s ease,background-color .25s ease
+  }
+  [data-motion=on] .site:hover .tile{transform:translateY(-5px) scale(1.055)}
+  [data-motion=on] .site:hover .tile::after{
+    content:"";pointer-events:none;position:absolute;inset:0;
+    background:linear-gradient(112deg,transparent 27%,#ffffff52,transparent 73%);
+    animation:shimmer .64s ease-out both
+  }
+  [data-motion=on] .site:active .tile{transform:translateY(-1px) scale(.94);transition-duration:.1s}
+  [data-motion=on] :is(#custom,#wallLabel,#tryFX,.fxCards button,#tabs button,.choices button,.tileGrid button,.tools button){
+    transition:background .18s ease,scale .21s ease,box-shadow .2s ease
+  }
+  [data-motion=on] :is(#custom,#wallLabel,#tryFX,.fxCards button,#tabs button,.choices button,.tileGrid button,.tools button):active{scale:.958}
+}

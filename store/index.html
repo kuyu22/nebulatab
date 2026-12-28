@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>星页 · Edge 商店素材预览</title>
+<style>
+*{box-sizing:border-box}
+body{font:16px/1.8 system-ui,"Microsoft YaHei",sans-serif;margin:0 auto;background:#101021;color:#ededff;max-width:1200px;padding:22px clamp(14px,4vw,48px) 64px}
+header,nav,.row{display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+header{margin-bottom:20px}
+header img{width:52px}
+h1{font-size:21px;margin:0 auto 0 0;letter-spacing:-.5px}
+span,small{color:#b5b5d0;font-size:14px}
+a{color:#bdb4ff;text-underline-offset:4px}
+button{color:#cdc9ed;font:inherit;background:transparent;border-radius:30px;padding:6px 16px;border:1px solid #515170;cursor:pointer;font-size:14px}
+button[aria-pressed=true]{background:#d4cdff;color:#201641;border-color:transparent}
+#hero,figure img{border:1px solid #32334e;border-radius:16px;display:block;width:100%;height:auto}
+main{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,315px),1fr));gap:18px}
+figure{margin:0}figcaption{font-size:14px;text-align:center;margin:8px auto;color:#cacbe0}
+figure img{transition:transform .2s}figure a:hover img{transform:translateY(-3px)}
+h2{font-size:20px;margin:32px 0 15px}
+article,details{background:#1a1a31;padding:clamp(18px,3vw,34px);border-radius:18px;border:1px solid #313249;margin:16px 0;overflow-wrap:anywhere}
+.row img{width:min(100%,250px);border-radius:14px}
+.row>a{width:min(100%,250px)}
+.row div{flex:1;min-width:min(100%,270px)}
+.row h2{margin:0}
+pre{font:inherit;white-space:pre-wrap;margin:20px 0 0;color:#d5d6e8}
+summary{cursor:pointer;font-weight:600}
+details h1{margin-top:20px}li{margin:8px 0}ul{padding-left:1.2em}
+nav{margin:24px 0}#status{color:#c1f4e3}#docs{display:flex;gap:18px;flex-wrap:wrap}
+</style>
+<header><img src="logo-300.png" alt=""><h1>NebulaTab 星页 <small>v0.3.1 · 商店预览</small></h1>
+<nav><button data-lang="zh" aria-pressed="true">简体中文</button><button data-lang="en" aria-pressed="false">English</button></nav></header>
+<a id="bigLink" href="promo-zh-1400.png"><img id="hero" src="promo-zh-1400.png" alt="商店横幅"></a>
+<h2>界面截图 <small> · 1280 × 800</small></h2>
+<main><figure><a href="01-orbit.png"><img src="01-orbit.png" alt="星环湖畔"></a><figcaption>星环湖畔</figcaption></figure>
+<figure><a href="02-editor.png"><img src="02-editor.png" alt="外观编辑"></a><figcaption>外观编辑</figcaption></figure>
+<figure><a href="03-studio.png"><img src="03-studio.png" alt="工作台"></a><figcaption>工作台</figcaption></figure>
+<figure><a href="04-timer.png"><img src="04-timer.png" alt="专注时长"></a><figcaption>专注时长</figcaption></figure>
+<figure><a href="05-dawn.png"><img src="05-dawn.png" alt="远山晨雾"></a><figcaption>远山晨雾</figcaption></figure>
+<figure><a href="06-effects.png"><img src="06-effects.png" alt="环境动效"></a><figcaption>环境动效</figcaption></figure></main>
+<article>
+<div class="row"><a id="smallLink" href="promo-zh-440.png"><img id="small" src="promo-zh-440.png" alt="小型宣传图"></a>
+<div><h2>商店介绍</h2><p id="desc"></p><button id="copy">复制详细介绍</button> <small id="status" role="status"></small></div></div>
+<pre id="zh">星页会替换 Microsoft Edge 的新标签页。你可以只留一只时钟和一条搜索框，也可以把常用网站、任务清单、便笺和专注计时放在同一屏。按 E 即可进入编辑器，拖动模块、调整大小，或从空白画布开始。随时全屏预览，满意后再保存。
+
+从星环湖畔、远山晨雾和松林月夜中选一张壁纸，或者导入自己的图片和视频。搭配翻页时钟、琉璃快捷图标与本地字体，再按喜好调整星空、萤火、落樱、雪或雨。页面隐藏时会暂停粒子动画和视频，也可以选择静态模式。
+
+在工作台里，点击计时卡片右上角即可设定 1 至 120 分钟的专注时长。中途修改会保留已经用掉的时间。常用布局可以导出成 JSON，换到另一台设备后手动导入。
+
+星页界面为简体中文，默认主页支持离线使用。新标签页搜索框默认使用 Google，可切换引擎，不会改变 Edge 地址栏的搜索设置。布局、便笺和待办保存在本机。可选的天气查询会把城市名发送给 Open-Meteo。AI 对话需要自行配置接口，发送时问题、上下文和所填密钥会直接交给所选服务，可能产生第三方费用。按 E 打开「布局」可以查看隐私政策和撤销联网授权。</pre>
+<pre id="en" lang="en" hidden>NebulaTab replaces the Microsoft Edge new tab page. The interface is in Simplified Chinese. Keep just a clock and a search box, or put shortcuts, tasks, notes and a focus timer on one screen. Press E to open the editor. Drag and resize individual widgets, start with a preset or build from a blank canvas. Preview the result before saving.
+
+Choose a lakeside sky, misty mountains or moonlit woods. You can also import a local image, video or font. Try a flip clock, translucent shortcuts and animated stars, fireflies, petals, snow or rain. Particle effects and video pause when the tab is hidden. A static mode is available.
+
+In the workspace preset, select the duration on the timer to choose between 1 and 120 minutes. Changing it mid-session keeps your elapsed time. Export a layout as JSON to move it to another device manually.
+
+The default page works offline. Search on the page starts with Google and can be changed independently of your address bar. Layouts, notes and tasks stay in your browser. Optional weather queries send your chosen city to Open-Meteo. Optional API chat requires your own endpoint configuration. When you send a message, the question, recent context and any key you enter go directly to the selected service. Third-party fees may apply. Press E and open 布局 to read the privacy policy or revoke access.</pre>
+</article>
+<details><summary>提交说明、权限用途与审核测试步骤</summary><h1>NebulaTab 星页 · Edge 提交说明</h1>
+<p>版本 0.3.1，发布前核对稿。提交物为 NebulaTab-0.3.1-edge.zip。商店素材包和源码包供维护者使用。扩展的简体中文和英文元数据都写在 _locales 中，功能界面为简体中文。</p>
+<h2>商店信息</h2>
+<ul>
+<li>建议分类为生产效率。可先以 Hidden 分发给持有链接的测试者，再根据反馈决定是否公开。隐藏列表仍可由持有链接的用户访问。</li>
+<li>中文和英文详细描述分别取自 zh-CN.txt 和 en.txt。两种语言可共用 logo-300.png 和六张 1280 × 800 截图。中文宣传图用 promo-zh，英文用 promo-en，两个尺寸分别为 440 × 280 和 1400 × 560。</li>
+<li>推荐搜索词为新标签页、动态壁纸、快捷方式、专注计时、便笺、桌面布局。英文可用 new tab、wallpaper、shortcuts、focus timer、notes、widgets。</li>
+<li>支持地址为 <a href="https://github.com/kuyu22/nebulatab/issues" rel="noreferrer">项目反馈页</a>。项目地址为 <a href="https://github.com/kuyu22/nebulatab" rel="noreferrer">GitHub 仓库</a>。</li>
+<li>隐私政策需要公开网址。将 PRIVACY.md 随代码发布到公开默认分支后，打开该文件复制链接，使用未登录窗口验证全文与版本。在此之前不要将本地文件路径或尚未发布的网址填入后台。</li>
+</ul>
+<h2>单一用途</h2>
+<p>用可自定义的新标签页替换 Edge 默认新标签页，让用户在同一画布组织常用站点、搜索入口和日常信息。模板、壁纸、便笺、计时及可选的天气与 AI 卡片均位于新标签页内。扩展不会修改地址栏搜索提供程序、注入其他网页或读取浏览历史。</p>
+<h2>权限说明</h2>
+<ul>
+<li>HTTPS 站点（https://*/*）为可选权限。用户可以填入自己的模型服务域名，安装时无法事先列举。只有用户发送 API 对话时才会申请所选 HTTPS 主机的访问权限。扩展不会请求所有站点的永久访问。</li>
+<li>本机 HTTP（http://localhost/* 和 http://127.0.0.1/*）也是可选权限，用于用户自行启动的本机兼容模型服务。发送时只申请所选主机。浏览器的主机授权可以覆盖多个端口。API 地址和模型名称本地保存，密钥及会话仅存在当前页面内存中。</li>
+<li>天气通过公开跨域接口查询，无需地理位置或额外站点权限。仅在用户选择单次查询或自动更新后请求 Open-Meteo。撤销联网授权会停止自动更新，移除天气缓存并请求收回已授予的主机权限。</li>
+<li>扩展包不执行远程代码。所有应用脚本、字体和默认资源随包提供。模型响应按文本显示，天气使用 JSON，桌面工具是单独的可选本机程序。</li>
+</ul>
+<h2>数据披露核对</h2>
+<p>涉及个人信息访问或传输，应按实际功能披露。逐项核对认证信息（自带 API 密钥）、个人通信或用户提供的内容（问题与对话上下文）、位置（手填城市和城市坐标）、搜索词与用户选择访问的网址，以及仅在本机保存的模块内容和媒体。不会获取 GPS、浏览历史、其他标签页或账户登录状态。按表单对各类数据的定义和最终发布版本如实填写。后台承诺及开发者协议由发布者本人核实。</p>
+<h2>Certification testing notes</h2>
+<p>This extension replaces the new tab page. The UI is in Simplified Chinese. No account is needed for the default page. Open a new tab, press E, choose 布局 (Layout) → 工作台 (Workspace) and click 完成 (Done). Click the duration in the focus card, select 45 minutes and click 应用. Reload to verify persistence. Open 动效 (Effects) and select 静态 to pause animation.</p>
+<p>For optional weather, press E → 模块 → 天气, enter a city such as Hangzhou, save with 完成 and click the weather card. 仅查询一次 allows one lookup. 允许自动更新 enables automatic refresh on future displays when the cache is stale. No device geolocation is requested.</p>
+<p>AI 助手 opens a panel. Website links open their respective sites. API chat is optional and requires a user-configured compatible service. With a local compatible server, select 模型配置 → Ollama, supply the installed model ID and use the local base URL. No shared credentials are bundled. Site permission is requested on send. Decline it to verify that the request stops. To clear access, press E → 布局 → 撤销联网授权 → 确认撤销. The extension does not change address-bar search settings.</p>
+<h2>发布前检查</h2>
+<ul>
+<li>确认商店账户、发布者名称、市场、可见性和数据披露与实际发布安排一致。</li>
+<li>检查隐私政策网址和项目支持地址对外可访问，确认图片、字体和链接标识的使用权。</li>
+<li>在目标环境验证可选的真实天气和模型服务。商店提交包不包含密钥或测试账户。</li>
+<li>每次更新提高版本号，重新生成并测试 ZIP，确认截图和文案仍准确。</li>
+</ul>
+<p><a href="https://learn.microsoft.com/zh-cn/microsoft-edge/extensions/publish/publish-extension" rel="noreferrer">微软发布说明</a> · <a href="https://learn.microsoft.com/en-us/legal/microsoft-edge/extensions/developer-policies" rel="noreferrer">Edge 加载项开发人员策略</a></p></details>
+<div id="docs"><a href="logo-300.png">300 × 300 图标</a><a href="privacy.html">中英文隐私政策</a><a href="submission.md">提交说明原稿</a></div>
+<script>
+const $=id=>document.getElementById(id);
+const short={"zh": "\u5c06\u65b0\u6807\u7b7e\u9875\u66ff\u6362\u4e3a\u53ef\u81ea\u7531\u5e03\u5c40\u7684\u661f\u9875\u3002\u642d\u914d\u661f\u7a7a\u52a8\u6548\u3001\u672c\u5730\u58c1\u7eb8\u3001\u5feb\u6377\u65b9\u5f0f\u3001\u4fbf\u7b3a\u548c\u4e13\u6ce8\u8ba1\u65f6\uff0c\u53ef\u9009\u5929\u6c14\u4e0e AI \u52a9\u624b\u3002", "en": "Replace your new tab with a canvas for local wallpapers, shortcuts, notes and a focus timer. Interface in Simplified Chinese."};
+let lang='zh';
+function choose(value){
+ lang=value;
+ for(const b of document.querySelectorAll('[data-lang]'))b.setAttribute('aria-pressed',b.dataset.lang===lang);
+ $('zh').hidden=lang!=='zh';$('en').hidden=lang!=='en';
+ $('hero').src=$('bigLink').href='promo-'+lang+'-1400.png';
+ $('small').src=$('smallLink').href='promo-'+lang+'-440.png';
+ $('desc').textContent=short[lang];$('status').textContent='';
+}
+for(const b of document.querySelectorAll('[data-lang]'))b.onclick=()=>choose(b.dataset.lang);
+choose('zh');
+$('copy').onclick=async()=>{
+ try{await navigator.clipboard.writeText($(lang).textContent);$('status').textContent='已复制';}
+ catch{const range=document.createRange();range.selectNodeContents($(lang));getSelection().removeAllRanges();getSelection().addRange(range);$('status').textContent='已选中，请按 Ctrl + C';}
+};
+</script>
+</html>

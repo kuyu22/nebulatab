@@ -57,6 +57,7 @@ form.search .ask:hover{background:#ddd5ff}
 .tile{display:grid;place-items:center;width:var(--tile);height:var(--tile);border-radius:28%;background:white;box-shadow:0 4px 14px #110b3826;transition:transform .22s;font-size:calc(var(--tile)*.52)}
 .tile svg{width:61%;height:61%}.tile.github svg{width:68%;height:68%}
 .tile.bilibili{background:#fa6c98}.tile.zhihu{background:#1679fa}.tile.figma{background:#1e1e22}
+.tile.x{background:#0c0c0f}
 .tile.initial{background:linear-gradient(145deg,#8f8eff,#7960c5);color:white}
 .tile.add{background:#ffffff25;box-shadow:inset 0 0 0 1px #ffffff50;backdrop-filter:blur(12px)}
 .tile.add svg{width:50%;height:50%}
@@ -75,7 +76,20 @@ form.search .ask:hover{background:#ddd5ff}
 .task span{font-size:.94em}.task input{width:15px;height:15px;accent-color:#afa2ff}
 .task input:checked+span{text-decoration:line-through;opacity:.55}
 .task button,.taskAdd button{width:28px;height:28px;padding:0}.task svg{width:15px}.taskAdd svg{width:18px}
-.countdown{font:2.6em/1.25 Clock,system-ui;text-align:center}
+.timerHead{flex-wrap:wrap}
+.timerHead .duration{margin-left:auto;gap:4px;padding:5px 10px;font-size:.8em;line-height:1.5;
+  background:#ffffff19;border:1px solid #ffffff26;border-radius:20px;white-space:nowrap}
+.timerHead .duration:hover{background:#ffffff32}
+.timerHead .duration svg{width:14px;height:14px}
+.countdown{font:2.6em/1.25 Clock,system-ui;text-align:center;font-variant-numeric:tabular-nums}
+#durationPresets{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:18px 0}
+#durationPresets button{padding:10px 2px;font-size:13px;white-space:nowrap;background:var(--block);border:1px solid var(--line)}
+#durationPresets button:hover{border-color:var(--accent)}
+#durationPresets [aria-pressed=true]{color:var(--accent);border-color:var(--strong);background:var(--active)}
+#durationDialog label{margin-bottom:6px}
+#durationMinutes{width:100%;font-size:17px;font-variant-numeric:tabular-nums}
+#durationMinutes:focus{border-color:var(--strong)}
+@media(max-width:360px){#durationPresets{grid-template-columns:repeat(3,1fr)}}
 .timerActions{gap:12px;justify-content:center}.timerActions button,.weatherData{font-size:.9em;background:#ffffff18;border-radius:30px;padding:5px 20px}
 
 /* The editor scales the real page to keep the layout identical to the finished tab. */
@@ -190,6 +204,10 @@ dialog input{font-size:14px;color:white}dialog button.primary{min-width:88px}
 .accounts svg{margin-left:auto;width:15px;height:15px;color:var(--dim)}
 #draft,#prompt{width:100%;resize:vertical;min-height:100px;margin-bottom:10px}
 #destination{font-size:11px}
+.transferNote{margin:0 0 9px;line-height:1.6}
+.transferNote a{text-decoration:underline;color:var(--accent)}
+a.lineBtn{gap:8px}
+.weather h3{overflow-wrap:anywhere}
 #messages{flex:1;overflow:auto;line-height:1.8;margin-bottom:12px;overflow-wrap:anywhere;white-space:pre-wrap;user-select:text}
 #messages>div{margin-block:14px}
 #messages .intro{text-align:center;color:var(--dim);font-size:13px;padding:42px 18px}

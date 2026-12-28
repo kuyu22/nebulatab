@@ -1,7 +1,21 @@
-<svg viewBox="0 0 42 42" xmlns="http://www.w3.org/2000/svg">
- <defs><linearGradient id="a" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff"/><stop offset=".53" stop-color="#ded7ff"/><stop offset="1" stop-color="#a5acff"/></linearGradient></defs>
- <circle cx="20.8" cy="21.4" r="13.2" fill="url(#a)"/>
- <path d="M6.6 27Q21 23.7 33.7 12L36 15Q23 26 8 30Z" fill="#6055ad"/>
- <path d="M7 22.5C-14 41 34 24 39 12Q40 8.2 32.5 11" stroke="#fbfaff" stroke-width="2.25" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
- <path d="m30 1 1.5 3.8L35 6l-3.5 1.2L30 11l-1.4-3.8L25 6l3.6-1.2Z" fill="#fff"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="300" height="300" viewBox="0 0 128 128">
+  <defs>
+    <linearGradient id="sky" x2=".75" y2="1">
+      <stop stop-color="#38377e"/><stop offset=".56" stop-color="#171635"/><stop offset="1" stop-color="#362271"/>
+    </linearGradient>
+    <radialGradient id="planet" cx=".27" cy=".1" r=".92">
+      <stop stop-color="#f4fcff"/><stop offset=".29" stop-color="#9deaff"/>
+      <stop offset=".61" stop-color="#928bff"/><stop offset=".84" stop-color="#7154ed"/><stop offset="1" stop-color="#d89eff"/>
+    </radialGradient>
+    <linearGradient id="orbit" x1=".1" y1="1" x2=".96" y2=".15">
+      <stop stop-color="#fea6cd"/><stop offset=".42" stop-color="#ffdfae"/><stop offset=".8" stop-color="#fffced"/>
+    </linearGradient>
+  </defs>
+  <rect width="128" height="128" rx="32" fill="url(#sky)"/>
+  <circle cx="61" cy="68" r="36" fill="url(#planet)"/>
+  <path fill="#251960" d="M25 67C40 68 80 50 88 44Q93 50 95 56C81 73 48 87 32 89Q25 78 25 67"/>
+  <path fill="url(#orbit)" d="M26.4 58C0 93 81 55 94 31C110 28 116 33 112 43C104 64 43 93 19 88C5 85 10 71 26.4 58Z"/>
+  <path fill="#fffaf0" stroke="#1c1a40" stroke-width="3" stroke-linejoin="round" d="M92 10Q94 30 113 32Q94 34 92 54Q90 34 71 32Q90 30 92 10Z"/>
+  <path fill="#ffedf6" d="M30 18Q31 26 39 27Q31 28 30 36Q29 28 21 27Q29 26 30 18Z"/>
+  <circle cx="99" cy="92" r="3" fill="#a9eaff"/>
 </svg>

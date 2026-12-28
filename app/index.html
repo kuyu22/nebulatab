@@ -3,16 +3,22 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-  <meta name="color-scheme" content="dark">
+  <meta name="color-scheme" content="dark light">
   <meta name="referrer" content="no-referrer">
   <title>星页 · 新标签页</title>
   <link rel="icon" href="assets/mark.svg">
   <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="appearance.css">
+  <link rel="stylesheet" href="motion.css">
   <script defer src="icons.js"></script>
   <script defer src="model.js"></script>
   <script defer src="widgets.js"></script>
   <script defer src="wall.js"></script>
+  <script defer src="scenery.js"></script>
+  <script defer src="motion.js"></script>
   <script defer src="ai.js"></script>
+  <script defer src="services.js"></script>
+  <script defer src="appearance.js"></script>
   <script defer src="main.js"></script>
 </head>
 <body>
@@ -25,6 +31,8 @@
   </div>
 
   <button id="custom" class="glass" title="自定义主页 (E)" aria-label="自定义主页"></button>
+  <button id="wallLabel" class="glass" title="更换壁纸" hidden></button>
+  <button id="backToEdit" class="glass" hidden>返回编辑</button>
   <div id="editor" hidden>
     <header>
       <div class="brand"><img src="assets/mark.svg" alt="">NebulaTab</div>
@@ -32,6 +40,7 @@
         <button id="undo" class="square" title="撤销 (Ctrl+Z)" aria-label="撤销"></button>
         <button id="redo" class="square" title="重做 (Ctrl+Shift+Z)" aria-label="重做"></button>
         <em></em>
+        <button id="preview" class="square" title="全屏预览" aria-label="全屏预览"></button>
         <button id="cancel" title="放弃布局修改">取消</button>
         <button id="done" class="primary">完成</button>
       </div>
@@ -40,15 +49,47 @@
       <nav id="tabs" aria-label="编辑面板"></nav>
       <div id="panel"></div>
     </aside>
-    <div id="hint">拖动模块移动位置，拉动右下角调整大小</div>
+    <div id="hint">拖动模块调整位置　·　按住 Alt 暂停吸附　·　Esc 返回</div>
   </div>
+
+  <dialog id="weatherDialog" aria-labelledby="weatherTitle">
+    <div class="dialogHead"><h2 id="weatherTitle">城市天气</h2><button class="close square" aria-label="关闭"></button></div>
+    <p>查询时会把「<strong id="weatherCity"></strong>」发送到 Open-Meteo，再用返回的城市坐标查询天气。不会读取设备定位。</p>
+    <p>自动更新仅在显示天气模块时检查，结果可复用 30 分钟。可在「布局 → 隐私与联网」中停止。</p>
+    <div class="actions">
+      <button id="weatherOnce">仅查询一次</button>
+      <button class="primary" id="weatherAuto">允许自动更新</button>
+    </div>
+  </dialog>
+  <dialog id="revokeDialog" aria-labelledby="revokeTitle">
+    <div class="dialogHead"><h2 id="revokeTitle">撤销联网授权</h2><button class="close square" aria-label="关闭"></button></div>
+    <p>停止天气自动更新，清除天气缓存、中止 AI 请求、清空本次对话和密钥，并申请移除星页获得的站点访问权限。其他已打开的星页标签也会收到通知。</p>
+    <p>保留布局、便笺和模型设置。已发给第三方的内容无法从这里撤回。</p>
+    <div class="actions"><button id="keepAccess">取消</button><button class="primary" id="confirmRevoke">确认撤销</button></div>
+  </dialog>
+  <dialog id="durationDialog" aria-labelledby="durationTitle">
+    <form id="durationForm">
+      <div class="dialogHead"><h2 id="durationTitle">专注时长</h2><button type="button" class="close square" aria-label="关闭"></button></div>
+      <div id="durationPresets" role="group" aria-label="常用时长"></div>
+      <label for="durationMinutes">自定义时长（分钟）</label>
+      <input id="durationMinutes" type="number" inputmode="numeric" step="1" required aria-describedby="durationHint">
+      <p id="durationHint"></p>
+      <div class="actions"><button type="button" id="durationCancel">取消</button><button type="submit" class="primary">应用</button></div>
+    </form>
+  </dialog>
 
   <dialog id="linkDialog">
     <form id="linkForm">
       <div class="dialogHead"><h2>添加快捷方式</h2><button type="button" class="close square" aria-label="关闭"></button></div>
       <label>名称<input id="linkName" required maxlength="20" placeholder="网站名称"></label>
       <label>网址<input id="linkUrl" required maxlength="1024" placeholder="https://example.com" spellcheck="false"></label>
-      <label>图标<select id="linkIcon"></select></label>
+      <label for="linkIcon">图标</label>
+      <div class="row linkAppearance">
+        <b id="linkSample" aria-hidden="true"></b>
+        <select id="linkIcon"></select>
+        <button type="button" id="pickLinkIcon">上传图标</button>
+        <input type="file" id="linkImage" accept="image/png,image/jpeg,image/webp" hidden>
+      </div>
       <p class="error" role="alert"></p>
       <div class="actions"><button type="button" class="danger" id="deleteLink">删除</button><button class="primary">保存</button></div>
     </form>
@@ -65,6 +106,7 @@
   <input type="file" id="mediaFile" accept="image/jpeg,image/png,image/webp,image/gif,image/avif,video/mp4,video/webm" hidden>
   <input type="file" id="folder" webkitdirectory multiple hidden>
   <input type="file" id="configFile" accept=".json" hidden>
+  <input type="file" id="fontFile" accept=".ttf,.otf,.woff,.woff2" hidden>
   <input type="file" id="logoFile" accept="image/png,image/jpeg,image/webp" hidden>
   <noscript>请开启 JavaScript 使用星页。</noscript>
 </body>

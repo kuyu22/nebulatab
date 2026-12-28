@@ -23,6 +23,14 @@ const glyphs = {
 };
 const icon = name => '<svg aria-hidden="true" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="'+glyphs[name]+'"/></svg>';
 const marks = {
+  x:'<path fill="#fff" fill-rule="evenodd" d="M1 1.5h6.45l5.67 7.59 6.6-7.59h2.56l-7.98 9.17L23 22.5h-6.45l-6.18-8.29-7.2 8.29H.6l8.57-9.86ZM4.56 3.3l12.9 17.4h2L6.55 3.3Z"/>',
+  chatgpt:'<g transform="translate(12 12)" fill="none" stroke="#15151b" stroke-width="1.75" stroke-linejoin="round" stroke-linecap="round">'+
+    Array.from({length:6},(_,i)=>'<path transform="rotate('+i*60+')" d="M-2.9-1.674 4.29-5.825 8.145-3.6A5.78 5.78 0 0 1 6.94 6.94"/>').join('')+'</g>',
+  translate:'<g stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">'+
+    '<path d="M9 5h12q1.5 0 1.5 1.5v15Q22.5 23 21 23H9Z" fill="var(--paper,#eef2fa)" stroke="var(--sheet,#8995a9)"/>'+
+    '<path d="M14 11h6m-3-2v2m1.9 0q-.5 4.5-4.8 7.5m1.1-5.4q1.1 3.2 4.8 5.4" fill="none" stroke="var(--sheet,#58677d)"/>'+
+    '<path d="M2.5 1H10l3 16H2.5Q1 17 1 15.5v-13Q1 1 2.5 1Z" fill="var(--sheet,#4285f4)" stroke="var(--sheet,#4285f4)"/>'+
+    '<path d="M8.9 6.2A3.75 3.75 0 1 0 10.2 9H6.9" fill="none" stroke="var(--letter,white)" stroke-width="1.8"/></g>',
   google:'<path fill="#4285f4" d="M23.52 12.27c0-.85-.08-1.67-.22-2.45H12v4.64h6.46a5.53 5.53 0 0 1-2.39 3.62v3.01h3.87c2.27-2.1 3.58-5.2 3.58-8.82Z"/><path fill="#34a853" d="M12 24c3.24 0 5.96-1.07 7.94-2.91l-3.87-3.01A7.3 7.3 0 0 1 5.16 14.3H1.15v3.1A12 12 0 0 0 12 24Z"/><path fill="#fbbc05" d="M5.16 14.3a7.25 7.25 0 0 1 0-4.6V6.59H1.15a12 12 0 0 0 0 10.82Z"/><path fill="#ea4335" d="M12 4.77c1.76 0 3.34.61 4.58 1.8l3.45-3.45A11.56 11.56 0 0 0 12 0 12 12 0 0 0 1.15 6.59l4.01 3.11A7.18 7.18 0 0 1 12 4.77Z"/>',
   github:'<path fill="#191921" d="M12 .4a11.8 11.8 0 0 0-3.73 23c.59.1.8-.26.8-.57v-2.18c-3.28.71-3.97-1.4-3.97-1.4-.54-1.36-1.3-1.73-1.3-1.73-1.06-.72.08-.71.08-.71 1.19.09 1.81 1.22 1.81 1.22 1.05 1.8 2.76 1.28 3.43.98.11-.76.42-1.28.75-1.58-2.62-.3-5.37-1.31-5.37-5.83 0-1.29.46-2.34 1.22-3.17-.12-.3-.53-1.5.11-3.12 0 0 1-.32 3.25 1.2a11.4 11.4 0 0 1 5.92 0c2.25-1.52 3.24-1.2 3.24-1.2.65 1.62.24 2.82.12 3.12a4.55 4.55 0 0 1 1.21 3.17c0 4.53-2.75 5.53-5.38 5.82.42.37.8 1.09.8 2.2v3.2c0 .31.22.68.81.57A11.8 11.8 0 0 0 12 .4Z"/>',
   bilibili:'<g fill="none" stroke="white" stroke-width="2.15" stroke-linecap="round"><rect x="1.7" y="5.5" width="20.6" height="15.9" rx="4.3"/><path d="m7 1.5 4 4m6-4-4 4M7 11v3m10-3v3"/></g>',
@@ -34,6 +42,14 @@ const marks = {
 };
 const brand = key => Object.hasOwn(marks,key) ? '<svg aria-hidden="true" viewBox="0 0 24 24">'+marks[key]+'</svg>' : '';
 Object.assign(glyphs,{
+  palette:'M12 2a10 10 0 0 0 0 20c2.5 0 3.1-1.9 2-3.4-1-1.5-.1-3.6 2-3.6h2a4 4 0 0 0 4-4c0-5-4.8-9-10-9ZM7 11h.1M10 7h.1M15 7h.1M18 10h.1',
+  moon:'M21 14a9.5 9.5 0 0 1-11-11 9.5 9.5 0 1 0 11 11Z',
+  sun:'M17 12a5 5 0 1 0-10 0 5 5 0 1 0 10 0M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4m11.2 11.2L19 19M5 19l1.4-1.4M17.6 6.4 19 5',
+  system:'M4 4h16q2 0 2 2v10q0 2-2 2H4q-2 0-2-2V6q0-2 2-2ZM8 21h8m-4-3v3',
+  pencil:'m14 5 5 5M4 15 16 3q1-1 2 0l3 3q1 1 0 2L9 20l-6 1Z',
+  eye:'M2 12q10-16 20 0-10 16-20 0ZM15.5 12a3.5 3.5 0 1 0-7 0 3.5 3.5 0 1 0 7 0',
+  lock:'M6 10h12q2 0 2 2v7q0 2-2 2H6q-2 0-2-2v-7q0-2 2-2ZM8 10V7a4 4 0 0 1 8 0v3m-4 4v3',
+  layout:'M5 3h14q2 0 2 2v14q0 2-2 2H5q-2 0-2-2V5q0-2 2-2ZM3 9h18m-7 0v12',
   clock:'M22 12a10 10 0 1 0-20 0 10 10 0 0 0 20 0M12 6v6l4 2',
   calendar:'M4 5h16v16H4ZM8 3v4m8-4v4M4 10h16M8 14h1m3 0h1m3 0h1m-9 3h1m3 0h1',
   timer:'M21 14a9 9 0 1 0-18 0 9 9 0 0 0 18 0M12 10v4l3 2M9 2h6m3 5 2-2',

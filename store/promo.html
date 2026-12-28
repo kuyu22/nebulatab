@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<title>NebulaTab · 星页</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;overflow:hidden;background:#100e2e;color:white;font:400 24px/1.35 "Segoe UI","Microsoft YaHei",sans-serif}
+main{width:100vw;height:100vh;position:relative;isolation:isolate;display:flex;align-items:center;padding:0 6.2vw;
+ background:radial-gradient(ellipse 68% 103% at 56% 118%,#eb9796 0,#9158ad 32%,transparent 77%),
+ radial-gradient(ellipse 76% 117% at 93% 20%,#6391e8 0,#4b3ea5 44%,transparent 80%),
+ linear-gradient(126deg,#10102b 2%,#25205c 75%,#4f3278)}
+svg{position:absolute;inset:0;width:100%;height:100%;z-index:-1}
+header{font-size:33px;font-weight:650;letter-spacing:-1px;display:flex;align-items:center;gap:16px}
+header img{width:62px;box-shadow:0 0 0 1px #e0ddff52,0 10px 28px #0d062a54;border-radius:25%}
+h1{margin:44px 0 25px;font-weight:700;font-size:62px;letter-spacing:1px;line-height:1.24}
+em{font-style:normal;color:#ffdfc4}
+p{font-size:21px;letter-spacing:2.5px;font-weight:400;color:#e2defc;margin:0}
+article{position:absolute;left:43.5%;width:52%;top:50%;transform:translateY(-50%) rotate(-3deg);border-radius:22px;
+padding:6px;background:linear-gradient(120deg,#ffffff69,#ffffff17 70%,#e0cbffe0);
+box-shadow:0 26px 70px #0f0b4059,0 4px 16px #0f0b4042;border:1px solid #ffffff73}
+article img{display:block;width:100%;border-radius:16px}
+:lang(en) h1{letter-spacing:-2px;font-size:57px;line-height:1.09}
+:lang(en) p{letter-spacing:.2px;font-size:20px}
+@media(max-width:500px){
+main{text-align:center;justify-content:center;padding:0;background:radial-gradient(ellipse 90% 76% at 67% 126%,#ffbb99,#9b61bd 50%,transparent),linear-gradient(128deg,#10102b,#332479 80%,#6965c8)}
+article,h1{display:none}
+header{flex-direction:column;gap:9px;font-size:40px;letter-spacing:-1.3px}
+header img{width:96px}
+p,:lang(en) p{font-size:16px;letter-spacing:1.5px;margin-top:8px}
+:lang(en) p{letter-spacing:.2px}
+}
+</style>
+<main>
+<svg viewBox="0 0 1400 560" preserveAspectRatio="xMidYMid slice" fill="none" aria-hidden="true">
+  <g transform="rotate(-15 700 280)" stroke="#e8d0ff">
+    <ellipse cx="730" cy="313" rx="1010" ry="233" stroke-opacity=".24"/>
+    <ellipse cx="730" cy="313" rx="1020" ry="245" stroke-opacity=".12"/>
+    <ellipse cx="680" cy="303" rx="900" ry="297" stroke-opacity=".23"/>
+  </g>
+  <g id="stars"></g>
+</svg>
+<section>
+<header><img src="../app/assets/mark.svg" alt="">NebulaTab 星页</header>
+<h1>你的新标签页<br><em>由你来布局</em></h1>
+<p>动态壁纸 · 模块拖放 · 专注计时</p>
+</section>
+<article><img src="01-orbit.png" alt="星页"></article>
+</main>
+<script>
+const small=innerWidth<500,english=location.search==='?en';
+if(english){
+ document.documentElement.lang='en';
+ document.querySelector('h1').innerHTML='Your new tab,<br><em>your layout.</em>';
+ document.querySelector('p').textContent=small?'A new tab you can make your own':'Local wallpapers, widgets and a focus timer';
+}else if(small)document.querySelector('p').textContent='你的新标签页，由你来布局';
+let seed=71;
+const random=()=>((seed=seed*16807%2147483647)/2147483647);
+for(let n=0;n<350;n++){
+ const x=Math.floor(random()*1400),y=Math.floor(random()*560),r=.4+random()**4*1.5;
+ if(small?x>440&&x<960&&y>60&&y<500:x>65&&x<565&&y>65&&y<475)continue;
+ const star=document.createElementNS('http://www.w3.org/2000/svg','circle');
+ for(const [key,value] of Object.entries({cx:x,cy:y,r,opacity:.18+random()*.65,fill:'#fff'}))star.setAttribute(key,value);
+ document.querySelector('#stars').append(star);
+}
+</script>
+</html>

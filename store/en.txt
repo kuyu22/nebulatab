@@ -1,0 +1,7 @@
+NebulaTab replaces the Microsoft Edge new tab page. The interface is in Simplified Chinese. Keep just a clock and a search box, or put shortcuts, tasks, notes and a focus timer on one screen. Press E to open the editor. Drag and resize individual widgets, start with a preset or build from a blank canvas. Preview the result before saving.
+
+Choose a lakeside sky, misty mountains or moonlit woods. You can also import a local image, video or font. Try a flip clock, translucent shortcuts and animated stars, fireflies, petals, snow or rain. Particle effects and video pause when the tab is hidden. A static mode is available.
+
+In the workspace preset, select the duration on the timer to choose between 1 and 120 minutes. Changing it mid-session keeps your elapsed time. Export a layout as JSON to move it to another device manually.
+
+The default page works offline. Search on the page starts with Google and can be changed independently of your address bar. Layouts, notes and tasks stay in your browser. Optional weather queries send your chosen city to Open-Meteo. Optional API chat requires your own endpoint configuration. When you send a message, the question, recent context and any key you enter go directly to the selected service. Third-party fees may apply. Press E and open 布局 to read the privacy policy or revoke access.
