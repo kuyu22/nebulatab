@@ -178,10 +178,12 @@ const {readFileSync}=require('node:fs');
  await consent.exposeFunction('requestOrigin',grant=>{grantRequests.push(grant);return false;});
  await consent.exposeFunction('removeOrigins',grant=>{removed.push(grant);return true;});
  await consent.addInitScript(()=>{
+   // Chromium's headless shell can omit window.chrome on ordinary pages.
+   window.chrome??={};
    window.chrome.permissions={
-     request:window.requestOrigin,
+     request:grant=>window.requestOrigin(grant),
      getAll:async()=>({origins:['https://api.example.com/*']}),
-     remove:window.removeOrigins
+     remove:grant=>window.removeOrigins(grant)
    };
  });
  await consent.reload();
