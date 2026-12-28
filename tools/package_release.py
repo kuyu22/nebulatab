@@ -110,7 +110,7 @@ def main():
     source = {name: ROOT / name for name in ("README.md", "PRIVACY.md", "LICENSE", "package.json", ".gitignore")}
     source.update({"app/"+name: path for name, path in app_files.items()})
     for folder, suffixes in [("tools", {".cjs", ".html", ".py"}), ("tests", {".cjs", ".py", ".js"}),
-                             ("docs", {".png"}), ("store", {".png", ".md", ".html", ".txt"}),
+                             ("docs", {".png", ".svg"}), ("store", {".png", ".md", ".html", ".txt"}),
                              (".github/workflows", {".yml", ".yaml"})]:
         for path in (ROOT / folder).iterdir():
             if path.is_file() and path.suffix in suffixes:

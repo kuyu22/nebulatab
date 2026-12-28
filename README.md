@@ -1,5 +1,7 @@
 # NebulaTab · 星页
 
+[![在 Microsoft Edge 中安装星页](docs/install-edge.svg)][edge-store]
+
 一个可以从空白开始搭建的 Chromium 新标签页。首页没有固定的导航栏或品牌区。每个模块都可以移动、缩放、复制、移除或单独改样式。
 
 **当前版本 0.3.1。** 纯 HTML、CSS 和 JavaScript，默认主页离线可用，无需注册账号。安装后会替换浏览器新标签页。新标签页内搜索默认使用 Google，可自行切换，地址栏搜索设置保持不变。
@@ -10,7 +12,8 @@
 
 ## 先试一下
 
-- 下载源码，解压后打开 `app/index.html`。也可在仓库根目录运行 `npm start`，然后访问 `http://127.0.0.1:3000/`。开发服务器需要 Python 3。
+- 使用 Edge 时，直接从 [Microsoft Edge 加载项][edge-store] 安装星页，然后打开新标签页。
+- 想先预览界面，可以下载源码，解压后打开 `app/index.html`。也可在仓库根目录运行 `npm start`，然后访问 `http://127.0.0.1:3000/`。开发服务器需要 Python 3。
 - 点右下角的「自定义」，或按 **E** 进入编辑。右击或长按空白处也可进入。左下角的壁纸名称可直接打开壁纸面板。
 - 在「外观」中试选样式，点顶部的眼睛图标全屏预览，按 Esc 返回编辑。点击「取消」可恢复进入编辑前的配置。
 - 在「布局」里选择星环、极简、图标导航、工作台或空白。首次使用默认显示星环。同一存储位置已有的 0.1 布局保留原有模块和编号。**主动切换预设会重新创建模块**，保存前可以撤销。
@@ -38,6 +41,12 @@
 [深色编辑器](store/02-editor.png) · [远山晨雾与衬线时钟](store/05-dawn.png) · [手机主页](docs/phone.png) · [手机编辑器](docs/mobile-editor.png)
 
 ## 安装为新标签页
+
+### 从 Microsoft Edge 加载项安装
+
+在 Edge 中打开 [NebulaTab 星页的商店页面][edge-store]，选择「获取」并确认添加扩展。打开新标签页，若浏览器询问是否保留更改，选择保留即可使用星页。
+
+### 手动加载本地扩展
 
 1. 下载并解压扩展包。在源码仓库中，扩展目录是 `app/`。
 2. 打开 `chrome://extensions` 或 `edge://extensions`，启用开发者模式。
@@ -142,3 +151,5 @@ npm run test:browser
 ## 许可
 
 本项目代码使用 [MIT 许可证](LICENSE)。星环湖畔为本项目生成的 AI 插画。两张山水背景来自 [Ridgepaper](https://github.com/kuyu22/ridgepaper)，授权见 `app/assets/Ridgepaper-LICENSE.txt`。Open Sans Light 使用 Apache 2.0 许可，字体声明与许可证随包提供。各服务名称和标志属于相应权利人，仅用于标识链接目标。
+
+[edge-store]: https://microsoftedge.microsoft.com/addons/detail/nebulatab-%E6%98%9F%E9%A1%B5/aeijmipphlecmohjnlekkhbmnfflcpkc
